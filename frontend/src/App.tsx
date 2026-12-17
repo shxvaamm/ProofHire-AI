@@ -6,7 +6,11 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { JobsPage } from './pages/JobsPage';
 import { JobDetailPage } from './pages/JobDetailPage';
+import { CandidatesPage } from './pages/CandidatesPage';
+import { EvaluationsPage } from './pages/EvaluationsPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export default function App() {
   return (
@@ -26,10 +30,42 @@ export default function App() {
                 }
               />
               <Route
+                path="/jobs"
+                element={
+                  <ProtectedRoute>
+                    <JobsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/jobs/:jobId"
                 element={
                   <ProtectedRoute>
                     <JobDetailPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/candidates"
+                element={
+                  <ProtectedRoute>
+                    <CandidatesPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/evaluations"
+                element={
+                  <ProtectedRoute>
+                    <EvaluationsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/settings"
+                element={
+                  <ProtectedRoute>
+                    <SettingsPage />
                   </ProtectedRoute>
                 }
               />
