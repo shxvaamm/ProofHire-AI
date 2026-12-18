@@ -29,45 +29,42 @@ export function EvaluationsPage() {
   return (
     <AppLayout title="Evaluations">
       <div className="mb-4">
-        <h2 className="text-sm font-semibold text-slate-900">AI Candidate Evaluations</h2>
-        <p className="text-xs text-slate-500">
+        <h2 className="text-sm font-semibold text-zinc-100">AI Candidate Evaluations</h2>
+        <p className="text-xs text-zinc-400">
           AI assessments are decision-support tools and require human recruiter review.
         </p>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-[#111114] border border-white/10 rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-white/10 bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 <th className="py-2.5 px-4">Candidate</th>
                 <th className="py-2.5 px-4">Overall Score</th>
                 <th className="py-2.5 px-4">Verified Skills</th>
                 <th className="py-2.5 px-4 text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-white/10 text-xs">
               {loading ? (
-                <tr><td colSpan={4} className="py-8 text-center text-slate-400">Loading evaluations...</td></tr>
+                <tr><td colSpan={4} className="py-8 text-center text-zinc-500">Loading evaluations...</td></tr>
               ) : evaluated.length === 0 ? (
-                <tr><td colSpan={4} className="py-8 text-center text-slate-500">No evaluations completed yet.</td></tr>
+                <tr><td colSpan={4} className="py-8 text-center text-zinc-500">No evaluations completed yet.</td></tr>
               ) : (
                 evaluated.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-4 font-medium text-slate-900">
+                  <tr key={c.id} className="hover:bg-white/[0.03]">
+                    <td className="py-3 px-4 font-medium text-zinc-100">
                       {c.full_name || c.github_username}
                     </td>
                     <td className="py-3 px-4">
                       <ScoreBadge score={c.evaluation?.overall_score ?? 0} />
                     </td>
-                    <td className="py-3 px-4 text-slate-600">
+                    <td className="py-3 px-4 text-zinc-400">
                       {(c.evaluation?.verified_skills ?? []).slice(0, 4).join(', ') || '—'}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      <button
-                        onClick={() => setSelected(c)}
-                        className="text-[#356AE6] font-medium hover:underline"
-                      >
+                      <button onClick={() => setSelected(c)} className="text-blue-400 font-medium hover:underline">
                         Open Report
                       </button>
                     </td>

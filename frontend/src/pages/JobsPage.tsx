@@ -54,7 +54,7 @@ export function JobsPage() {
       actions={
         <button
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#356AE6] hover:bg-[#2957C8] text-white"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white"
         >
           <Plus className="w-3.5 h-3.5" />
           New job
@@ -63,23 +63,23 @@ export function JobsPage() {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div className="relative max-w-xs w-full">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-2.5" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search jobs..."
-            className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs focus:outline-none focus:border-[#356AE6]"
+            className="w-full pl-8 pr-3 py-1.5 bg-[#111114] border border-white/10 rounded-md text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-500"
           />
         </div>
-        <span className="text-xs text-slate-500">{filtered.length} jobs</span>
+        <span className="text-xs text-zinc-500">{filtered.length} jobs</span>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-[#111114] border border-white/10 rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-white/10 bg-white/[0.02] text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 <th className="py-2.5 px-4">Role Title</th>
                 <th className="py-2.5 px-4">Level</th>
                 <th className="py-2.5 px-4">Candidates</th>
@@ -87,40 +87,37 @@ export function JobsPage() {
                 <th className="py-2.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-white/10 text-xs">
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-400">Loading jobs...</td>
+                  <td colSpan={5} className="py-8 text-center text-zinc-500">Loading jobs...</td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500">No jobs found.</td>
+                  <td colSpan={5} className="py-8 text-center text-zinc-500">No jobs found.</td>
                 </tr>
               ) : (
                 filtered.map((job) => (
-                  <tr key={job.id} className="hover:bg-slate-50/70">
-                    <td className="py-3 px-4 font-medium text-slate-900">
-                      <Link to={`/jobs/${job.id}`} className="hover:text-[#356AE6]">
+                  <tr key={job.id} className="hover:bg-white/[0.03]">
+                    <td className="py-3 px-4 font-medium text-zinc-100">
+                      <Link to={`/jobs/${job.id}`} className="hover:text-blue-400">
                         {job.title}
                       </Link>
                     </td>
-                    <td className="py-3 px-4 text-slate-600">{job.seniority}</td>
-                    <td className="py-3 px-4 text-slate-600">{job.candidate_count ?? 0}</td>
+                    <td className="py-3 px-4 text-zinc-400">{job.seniority}</td>
+                    <td className="py-3 px-4 text-zinc-400">{job.candidate_count ?? 0}</td>
                     <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
                         Open
                       </span>
                     </td>
                     <td className="py-3 px-4 text-right space-x-2">
-                      <Link
-                        to={`/jobs/${job.id}`}
-                        className="text-[#356AE6] font-medium hover:underline"
-                      >
+                      <Link to={`/jobs/${job.id}`} className="text-blue-400 font-medium hover:underline">
                         Manage
                       </Link>
                       <button
                         onClick={() => handleDelete(job.id)}
-                        className="text-slate-400 hover:text-rose-600 inline-flex align-middle"
+                        className="text-zinc-500 hover:text-rose-400 inline-flex align-middle"
                         title="Delete job"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

@@ -23,11 +23,6 @@ export function LandingPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-24 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-6">
-          <Sparkles className="w-3.5 h-3.5" />
-          Inspired by Kello • Powered by Gemini 2.5 Flash & GitHub API
-        </div>
-
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
           Hire by <span className="text-indigo-600 dark:text-indigo-400">Proof-of-Work</span>,
           <br />
